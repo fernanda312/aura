@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="pt"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>aura — pilates reformer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--creme:#f7f1ea;--blush:#e9d5c8;--argila:#b07d62;--cacao:#33241d;--salvia:#8a9a87}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Outfit',sans-serif;background:radial-gradient(120% 55% at 85% 0%,#4a3426 0%,transparent 55%),radial-gradient(110% 50% at 0% 38%,#3a2a21 0%,transparent 55%),linear-gradient(180deg,#3a2a21 0%,#2b1d16 22%,#140d0a 52%,#000 82%,#000 100%);color:var(--creme);font-weight:300;overflow-x:hidden}
+h1,h2,h3,.serif{font-family:'Fraunces',serif;font-weight:300}
+em{font-style:italic;color:var(--argila)}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit;text-decoration:none}
+.btn{display:inline-block;background:var(--cacao);color:var(--creme);border:1px solid var(--cacao);border-radius:999px;padding:13px 28px;font:500 12px 'Outfit';letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:transform .25s,background .25s,color .25s}
+.btn:hover{background:var(--argila);border-color:var(--argila);transform:translateY(-2px)}
+.btn.claro{background:var(--creme);color:var(--cacao);border-color:var(--creme)}
+.btn.linha{background:transparent;color:var(--cacao)}
+.btn.linha:hover{background:var(--cacao);color:var(--creme)}
+.top{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:16px 20px;transition:background .3s,padding .3s}
+.top.rolou{background:linear-gradient(180deg,rgba(20,13,10,.92),rgba(0,0,0,.5) 72%,transparent);backdrop-filter:blur(12px);padding:10px 20px 22px}
+.logo{font-family:'Fraunces',serif;font-size:30px;letter-spacing:.1em;color:#fff;transition:color .3s;line-height:1}
+.logo small{display:block;font-family:'Outfit';font-size:8px;letter-spacing:.5em;text-transform:uppercase;margin-top:3px}
+.top.rolou .logo{color:var(--creme)}
+.burger{background:var(--cacao);color:var(--creme);border:0;border-radius:999px;padding:11px 20px;font:500 11px 'Outfit';letter-spacing:.22em;text-transform:uppercase;cursor:pointer;display:flex;gap:9px;align-items:center;transition:transform .25s,background .25s}
+.burger:hover{background:var(--argila);transform:translateY(-2px)}
+.burger i{display:block;width:16px;height:2px;background:var(--creme);position:relative}
+.burger i:before,.burger i:after{content:"";position:absolute;left:0;width:16px;height:2px;background:var(--creme)}
+.burger i:before{top:-5px}.burger i:after{top:5px}
+.menu{position:fixed;inset:0;z-index:30;background:linear-gradient(160deg,#3a2a21,#241812);color:var(--creme);padding:22px;display:flex;flex-direction:column;clip-path:circle(0 at calc(100% - 60px) 34px);transition:clip-path .55s cubic-bezier(.7,0,.2,1);visibility:hidden}
+.menu.aberto{clip-path:circle(150% at calc(100% - 60px) 34px);visibility:visible}
+.menu .cab{display:flex;justify-content:space-between;align-items:center}
+.menu .logo{color:var(--creme)}
+.fechar{background:var(--creme);color:var(--cacao);border:0;border-radius:999px;padding:11px 20px;font:500 11px 'Outfit';letter-spacing:.22em;text-transform:uppercase;cursor:pointer}
+.menu nav{margin:auto 0;display:flex;flex-direction:column;gap:8px;overflow-y:auto;padding:4px 0}
+.menu nav a,.menu nav button{background:var(--creme);color:var(--cacao);border:0;border-radius:999px;padding:13px 24px;font:500 12px 'Outfit';letter-spacing:.24em;text-transform:uppercase;text-align:left;cursor:pointer;display:flex;justify-content:space-between;transition:transform .25s,background .25s,color .25s,opacity .3s;opacity:0;transform:translateY(16px)}
+.menu.aberto nav a,.menu.aberto nav button{opacity:1;transform:none}
+.menu nav a:hover,.menu nav button:hover{background:var(--argila);color:#fff;transform:translateX(6px)}
+.menu nav>*{transition-delay:.08s}
+.menu p{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--blush)}
+.hero{position:relative;height:100svh;min-height:560px;overflow:hidden;background:var(--cacao)}
+.hero .foto{position:absolute;inset:0;animation:heroEntra 1.1s cubic-bezier(.2,.7,.2,1) both}
+.hero .foto img{object-position:center 22%}
+@keyframes heroEntra{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(36,24,18,.42),transparent 30%,transparent 52%,rgba(58,42,33,.55) 78%,#000 100%)}
+.hero .baixo{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:0 22px 34px;color:#fff}
+.hero .kicker{font-size:10px;letter-spacing:.5em;text-transform:uppercase;animation:sobe .7s .15s both;text-align:left;color:var(--blush)}
+.hero h1{font-size:clamp(56px,15vw,120px);line-height:.95;margin:8px 0 18px;animation:sobe .7s .3s both}
+.hero h1 em{color:var(--blush)}
+.hero .btn{animation:sobe .7s .45s both}
+@keyframes sobe{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.faixa{background:linear-gradient(180deg,#000,#241812 55%,transparent);color:var(--blush);overflow:hidden;padding:18px 0;white-space:nowrap}
+.faixa>div{display:inline-flex;align-items:center;animation:corre 28s linear infinite;will-change:transform}
+.faixa .grupo{display:inline-flex;align-items:center}
+.marca{display:inline-flex;align-items:center;gap:10px;margin:0 34px;color:rgba(247,241,234,.82);white-space:nowrap}
+.marca svg{width:26px;height:26px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.marca b{font-weight:500}
+.marca small{display:block;font-size:7px;letter-spacing:.42em;text-transform:uppercase;opacity:.72;margin-top:2px}
+.marca.balanced b{font-family:'Fraunces',serif;font-size:21px;letter-spacing:.02em}
+.marca.merrithew b{font-size:17px;letter-spacing:.28em;text-transform:uppercase}
+.marca.stott b{font-size:20px;font-weight:600;letter-spacing:.12em}
+.marca.basi b{font-family:'Fraunces',serif;font-size:23px;font-style:italic;letter-spacing:.08em}
+.marca.peak b{font-size:18px;letter-spacing:.2em;text-transform:uppercase}
+.marca.gratz b{font-family:'Fraunces',serif;font-size:24px;letter-spacing:.18em}
+.marca.alo b{font-size:25px;font-weight:300;letter-spacing:.34em;text-transform:lowercase}
+.marca.lulu b{font-size:18px;font-weight:500;letter-spacing:.08em;text-transform:lowercase}
+@keyframes corre{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.faixa>div{animation:none}}
+section{padding:52px 20px;max-width:1140px;margin:auto;scroll-margin-top:70px}
+.kicker{font-size:10px;letter-spacing:.5em;text-transform:uppercase;color:#d8a583;text-align:center}
+h2{font-size:clamp(38px,9vw,64px);text-align:center;line-height:1.02;margin:10px 0 34px;color:var(--creme)}
+.rev{opacity:0;transform:translateY(26px);transition:opacity .45s cubic-bezier(.2,.7,.2,1),transform .45s cubic-bezier(.2,.7,.2,1)}
+.rev.vis{opacity:1;transform:none}
+.aulas{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.aula{position:relative;border-radius:26px;overflow:hidden;aspect-ratio:4/3;cursor:pointer;background:#1c130e;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.aula img{transition:opacity .35s}
+.aula:hover{transform:translateY(-5px)}
+.aula:active{transform:translateY(-1px)}
+.aula .info{position:absolute;inset:auto 0 0;padding:44px 20px 18px;background:linear-gradient(transparent,rgba(36,24,18,.78));color:#fff;display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.aula h3{font-size:27px;line-height:1.05}
+.aula .preco{font-family:'Fraunces',serif;font-size:21px;white-space:nowrap;color:var(--blush)}
+.aula .mais{position:absolute;top:14px;right:14px;background:var(--creme);color:var(--cacao);border-radius:999px;padding:8px 15px;font:500 10px 'Outfit';letter-spacing:.18em;text-transform:uppercase;transition:background .25s,color .25s}
+.aula:hover .mais{background:var(--argila);color:#fff}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:stretch}
+.duo figure{border-radius:26px;overflow:hidden;min-height:340px}
+.duo figure{transition:transform .35s}.duo figure:hover{transform:translateY(-5px)}
+.duo .txt{background:radial-gradient(120% 90% at 100% 0%,#4a3426,transparent 60%),linear-gradient(160deg,#33241d,#000);border-radius:26px;padding:38px 30px;display:flex;flex-direction:column;justify-content:center;gap:14px;color:var(--creme)}
+.duo .txt h2{text-align:left;margin:0;font-size:clamp(32px,7vw,48px)}
+.duo .txt p{line-height:1.65;font-size:15.5px;max-width:380px}
+.duo .nums{display:flex;gap:26px;margin-top:6px}
+.duo .nums b{font-family:'Fraunces',serif;font-weight:400;font-size:30px;display:block}
+.duo .nums span{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:#d8a583}
+@media(max-width:640px){.duo{grid-template-columns:1fr}.duo figure{min-height:420px}}
+.galeria{padding-left:0;padding-right:0;max-width:none}
+.galeria .trilho{display:flex;gap:12px;overflow-x:hidden;padding:4px 20px 14px;scrollbar-width:none;touch-action:pan-y;overscroll-behavior-x:contain}
+.galeria .trilho::-webkit-scrollbar{display:none}
+.galeria figure{flex:0 0 74vw;max-width:420px;aspect-ratio:2/3;border-radius:26px;overflow:hidden;background:#1c130e}
+.galeria figure.larga{flex-basis:92vw;max-width:640px;aspect-ratio:5/3}
+@media(min-width:760px){.galeria figure{flex-basis:340px}}
+.galeria figure{transition:transform .35s}.galeria figure:hover{transform:translateY(-5px)}
+.planos{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.plano{background:radial-gradient(120% 90% at 100% 0%,#4a3426,transparent 62%),linear-gradient(165deg,#33241d,#000 88%);color:var(--creme);border-radius:26px;padding:32px 26px;text-align:center;transition:transform .3s}
+.plano:hover{transform:translateY(-6px)}
+.plano.destaque{background:radial-gradient(120% 90% at 0% 0%,#6b4a35,transparent 60%),linear-gradient(165deg,#3a2a21,#000 90%);color:var(--creme)}
+.plano h3{font-size:26px}
+.plano .preco{font-family:'Fraunces',serif;font-size:42px;margin:14px 0 2px}
+.plano .preco small{font-size:15px;color:#d8a583}
+.plano p{font-size:14px;line-height:1.6;opacity:.75;margin:10px 0 22px}
+.horarios{max-width:640px;margin:auto}
+.horarios div{display:flex;justify-content:space-between;gap:14px;padding:17px 18px;margin-bottom:10px;border-radius:18px;background:linear-gradient(120deg,rgba(58,42,33,.85),rgba(0,0,0,.9));font-size:15px;transition:transform .25s}
+.horarios div:hover{transform:translateX(5px)}
+.horarios b{font-weight:500}.horarios span{color:#e9c9b4;white-space:nowrap}
+.reserva{background:radial-gradient(110% 80% at 85% 0%,#4a3426,transparent 60%),linear-gradient(170deg,rgba(58,42,33,.9),rgba(0,0,0,.96) 88%);border-radius:30px;color:var(--creme);padding:44px 26px;max-width:720px;margin:auto}
+.reserva h2{color:var(--creme);margin-bottom:8px}
+.reserva .sub{text-align:center;font-size:14.5px;color:var(--blush);margin-bottom:28px}
+.campo{margin-bottom:14px}
+.campo label{display:block;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--blush);margin-bottom:7px}
+.campo input,.campo select{width:100%;background:rgba(247,241,234,.08);border:1px solid rgba(247,241,234,.28);border-radius:14px;padding:14px 16px;color:var(--creme);font:300 15px 'Outfit';outline:none;transition:border .25s,background .25s}
+.campo select option{color:var(--cacao)}
+.campo input:focus,.campo select:focus{border-color:var(--blush);background:rgba(247,241,234,.14)}
+.pagar{display:flex;gap:10px;margin:18px 0}
+.pagar button{flex:1;background:transparent;border:1px solid rgba(247,241,234,.4);color:var(--creme);border-radius:999px;padding:13px;font:500 12px 'Outfit';letter-spacing:.16em;cursor:pointer;transition:all .25s}
+.pagar button.sel{background:var(--creme);color:var(--cacao);border-color:var(--creme)}
+.reserva .btn{width:100%;padding:16px}
+.reserva .total{text-align:center;margin:16px 0 4px;font-family:'Fraunces',serif;font-size:24px}
+.erro{color:#f0b49a;text-align:center;font-size:13.5px;min-height:18px;margin-top:10px}
+.ok{display:none;text-align:center;padding:14px 0 4px}
+.ok .serif{font-size:34px;margin-bottom:10px}
+.ok p{line-height:1.7;font-size:15px;color:var(--blush)}
+.ok .btn{margin-top:22px;width:auto}
+footer{background:linear-gradient(180deg,transparent,#000 45%);color:var(--blush);padding:56px 22px 40px;text-align:center}
+footer .logo{color:var(--creme);font-size:40px}
+footer p{font-size:13.5px;line-height:1.9;margin-top:14px}
+footer .links{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.modal{position:fixed;inset:0;z-index:40;background:rgba(36,24,18,.6);backdrop-filter:blur(6px);display:none;align-items:flex-end;justify-content:center}
+.modal.aberto{display:flex}
+.caixa{background:linear-gradient(170deg,#3a2a21,#000 92%);color:var(--creme);width:100%;max-width:440px;border-radius:28px 28px 0 0;padding:30px 26px 36px;animation:sobe .4s both}
+@media(min-width:640px){.modal{align-items:center}.caixa{border-radius:28px}}
+.caixa h3{font-size:32px;text-align:center;margin-bottom:20px}
+.abas{display:flex;gap:8px;margin-bottom:20px}
+.abas button{flex:1;border:1px solid rgba(247,241,234,.4);background:transparent;color:var(--creme);border-radius:999px;padding:11px;font:500 11px 'Outfit';letter-spacing:.18em;text-transform:uppercase;cursor:pointer;transition:all .25s}
+.abas button.sel{background:var(--creme);color:var(--cacao)}
+.caixa .campo label{color:#d8a583}
+.caixa .campo input{background:rgba(247,241,234,.08);border-color:rgba(247,241,234,.28);color:var(--creme)}
+.caixa .btn{width:100%;padding:15px;margin-top:6px;background:var(--creme);color:var(--cacao);border-color:var(--creme)}
+.caixa .fechar2{display:block;margin:16px auto 0;background:none;border:0;font:400 12px 'Outfit';letter-spacing:.2em;text-transform:uppercase;cursor:pointer;color:#d8a583}
+.caixa .erro{color:#b3543a}
+.sobre{display:grid;grid-template-columns:142px 1fr;gap:18px;align-items:center;background:radial-gradient(120% 90% at 100% 0%,#4a3426,transparent 60%),linear-gradient(160deg,#33241d,#000);border-radius:26px;padding:22px}.sobre figure{border-radius:18px;overflow:hidden;aspect-ratio:4/3;background:#fff}.sobre figure img{object-fit:contain}.sobre h2{text-align:left;font-size:30px;margin:4px 0 8px}.sobre p{font-size:14.5px;line-height:1.6;color:var(--blush)}.sobre .kicker{text-align:left}.endereco{font-size:14px;line-height:1.6;color:var(--blush);text-align:center;margin-top:14px}
+</style><script src="img-swap.js"></script></head>
+<body>
+
+<header class="top" id="topo">
+  <a class="logo" href="#inicio">aura<small>pilates reformer</small></a>
+  <button class="burger" onclick="abreMenu()"><i></i>Menu</button>
+</header>
+
+<div class="menu" id="menu">
+  <div class="cab"><span class="logo">aura<small>pilates reformer</small></span>
+  <button class="fechar" onclick="fechaMenu()">Fechar ✕</button></div>
+  <nav>
+    <a href="#inicio" onclick="fechaMenu()">Início <span>→</span></a>
+    <a href="#aulas" onclick="fechaMenu()">Aulas <span>→</span></a>
+    <a href="#estudio" onclick="fechaMenu()">No estúdio <span>→</span></a>
+    <a href="#planos" onclick="fechaMenu()">Planos <span>→</span></a>
+    <a href="#horarios" onclick="fechaMenu()">Horários <span>→</span></a>
+    <a href="#sobre" onclick="fechaMenu()">Sobre <span>→</span></a>
+    <a href="#reservar" onclick="fechaMenu()">Reservar <span>→</span></a>
+    <a href="#contacto" onclick="fechaMenu()">Contacto <span>→</span></a>
+    <button onclick="fechaMenu();abreConta()" id="btnConta">Área da aluna <span>→</span></button>
+  </nav>
+  <p><span id="menuEndereco">Av. Julius Nyerere, Polana, Maputo</span><br>Seg – Sáb · 06h – 20h</p>
+</div>
+
+<div class="hero" id="inicio">
+  <div class="foto"><img src="assets/hero.jpg" alt="Mulher negra em alongamento no reformer" fetchpriority="high"></div>
+  <div class="baixo">
+    <p class="kicker">Pilates reformer</p>
+    <h1>Pilates<br><em>reformer.</em></h1>
+  </div>
+</div>
+
+<div class="faixa"><div id="faixaTxt"></div></div>
+
+<section id="aulas">
+  <p class="kicker rev">Aulas</p>
+  <h2 class="rev">Aulas de <em>reformer</em></h2>
+  <div class="aulas" id="listaAulas"></div>
+</section>
+
+<section style="padding-top:0">
+  <div class="duo">
+    <figure class="rev"><img src="assets/a5.jpg" alt="Mulher negra a sorrir no reformer" loading="lazy"></figure>
+    <div class="txt rev">
+      <h2>Aulas em turmas<br><em>pequenas.</em></h2>
+      <p>Aulas de pilates reformer com acompanhamento próximo, em grupos de até seis alunas.</p>
+      <div class="nums">
+        <div><b>6</b><span>por turma</span></div>
+        <div><b>50</b><span>minutos</span></div>
+        <div><b>7</b><span>dias / semana</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="galeria" id="estudio" style="padding-top:0">
+  <p class="kicker rev">No estúdio</p>
+  <h2 class="rev">O nosso <em>estúdio</em></h2>
+  <div class="trilho" id="trilho"></div>
+</section>
+
+<section id="planos" style="padding-top:0">
+  <p class="kicker rev">Planos mensais</p>
+  <h2 class="rev">Planos <em>mensais</em></h2>
+  <div class="planos" id="listaPlanos"></div>
+</section>
+
+<section id="horarios" style="padding-top:0">
+  <p class="kicker rev">Horários</p>
+  <h2 class="rev">Horários das <em>aulas</em></h2>
+  <div class="horarios rev" id="listaHorarios"></div>
+</section>
+
+<section id="reservar" style="padding-top:0">
+  <div class="reserva rev">
+    <div id="formReserva">
+      <h2>Reservar <em>aula</em></h2>
+      <p class="sub">Escolha a aula e o horário. O pagamento é feito por M-Pesa ou e-Mola.<br><span id="reservaEndereco">Av. Julius Nyerere, Polana, Maputo</span>.</p>
+      <div class="campo"><label>Aula ou plano</label><select id="rItem"></select></div>
+      <div class="campo"><label>Dia e hora</label><select id="rHora"></select></div>
+      <div class="campo"><label>Nome</label><input id="rNome" placeholder="Nome completo" autocomplete="name"></div>
+      <div class="campo"><label>Número de telemóvel</label><input id="rTel" placeholder="84 / 85 / 86 / 87 …" inputmode="tel" autocomplete="tel"></div>
+      <div class="pagar">
+        <button id="payMpesa" class="sel" onclick="selPay('M-Pesa')">M-Pesa</button>
+        <button id="payEmola" onclick="selPay('e-Mola')">e-Mola</button>
+      </div>
+      <p class="total" id="rTotal"></p>
+      <button class="btn claro" onclick="confirmar()">Confirmar e pagar</button>
+      <p class="erro" id="rErro"></p>
+    </div>
+    <div class="ok" id="okReserva">
+      <p class="serif">Reserva registada</p>
+      <p id="okTexto"></p>
+      <button class="btn claro" onclick="novaReserva()">Fazer outra reserva</button>
+    </div>
+  </div>
+</section>
+
+<section id="sobre" style="padding-top:0"><div class="sobre rev"><figure><img src="assets/a4.jpg" alt="Aluna em exercício no reformer" loading="lazy"></figure><div><p class="kicker">Sobre</p><h2>Estúdio aura</h2><p>Estúdio de pilates reformer na Polana, com aulas em grupo, duo e individuais. Acompanhamento próximo e turmas reduzidas.</p></div></div></section>
+<footer id="contacto">
+  <span class="logo">aura</span>
+  <p>Contacto<br><span id="rodapeEndereco">Av. Julius Nyerere, Polana, Maputo</span><br><span id="rodapeHorario">Seg – Sáb · 06h – 20h · Dom · 08h – 12h</span><span id="rodapeContacto" style="display:none"></span></p>
+  <p style="opacity:.55;margin-top:28px">aura — pilates reformer</p>
+</footer>
+
+<div class="modal" id="modalConta" onclick="if(event.target===this)fechaConta()">
+  <div class="caixa">
+    <h3>Área da <em>aluna</em></h3>
+    <div id="contaForm">
+      <div class="abas">
+        <button id="abaEntrar" class="sel" onclick="aba('entrar')">Entrar</button>
+        <button id="abaCriar" onclick="aba('criar')">Criar conta</button>
+      </div>
+      <div class="campo" id="campoNome" style="display:none"><label>Nome</label><input id="cNome" placeholder="Nome completo"></div>
+      <div class="campo"><label>E-mail</label><input id="cEmail" type="email" placeholder="email@exemplo.com"></div>
+      <div class="campo"><label>Senha</label><input id="cSenha" type="password" placeholder="••••••••"></div>
+      <button class="btn" id="contaBtn" onclick="submeterConta()">Entrar</button>
+      <p class="erro" id="cErro"></p>
+    </div>
+    <div id="contaDentro" style="display:none;text-align:center">
+      <p id="contaOla" style="line-height:1.7;margin-bottom:18px"></p>
+      <button class="btn" onclick="sairConta()">Sair da conta</button>
+    </div>
+    <button class="fechar2" onclick="fechaConta()">Fechar</button>
+  </div>
+</div>
+
+<script>
+const AULAS=[
+ {n:"Reformer em grupo",p:850,img:"assets/a1.jpg",d:"grupo até 6 alunas"},
+ {n:"Reformer privado",p:1800,img:"assets/a9.jpg",d:"aula individual"},
+ {n:"Reformer duo",p:1200,img:"assets/a7.jpg",d:"aula para duas alunas"},
+];
+const PLANOS=[
+ {n:"Essencial",p:2800,d:"4 aulas de grupo por mês."},
+ {n:"Aura",p:4900,d:"8 aulas de grupo por mês.",destaque:true},
+ {n:"Intenso",p:6500,d:"12 aulas de grupo por mês."},
+];
+const HORAS=[["Segunda a sexta","06h · 07h · 12h · 17h · 18h · 19h"],["Sábado","07h · 08h · 09h · 10h"],["Domingo","08h · 09h · 10h · 11h"]];
+/* Valores guardados pela proprietária na área protegida (sem ela, ficam os de cima) */
+try{
+  const CFG=JSON.parse(localStorage.getItem("aura_admin_config")||"null");
+  if(CFG){
+    if(Array.isArray(CFG.aulas)&&CFG.aulas.length)CFG.aulas.forEach((a,i)=>{if(AULAS[i])Object.assign(AULAS[i],{n:a.n,p:a.p,d:a.d})});
+    if(Array.isArray(CFG.planos)&&CFG.planos.length)CFG.planos.forEach((pl,i)=>{if(PLANOS[i])Object.assign(PLANOS[i],{n:pl.n,p:pl.p,d:pl.d,destaque:!!pl.destaque})});
+    if(Array.isArray(CFG.horarios)&&CFG.horarios.length)CFG.horarios.forEach((h,i)=>{if(HORAS[i])HORAS[i]=[h[0],h[1]]});
+    if(CFG.contactos){
+      const c=CFG.contactos;
+      if(c.endereco){document.getElementById("menuEndereco").textContent=c.endereco;document.getElementById("reservaEndereco").textContent=c.endereco;document.getElementById("rodapeEndereco").textContent=c.endereco}
+      if(c.horario)document.getElementById("rodapeHorario").textContent=c.horario;
+      const contacto=[c.telefone,c.email].filter(Boolean).join(" · ");
+      if(contacto){const rc=document.getElementById("rodapeContacto");rc.innerHTML="<br>"+contacto;rc.style.display="inline"}
+    }
+  }
+}catch(e){}
+const GALERIA=[{img:"assets/a3.jpg"},{img:"assets/a6.jpg"},{img:"assets/a8.jpg",larga:true}];
+const fmt=v=>String(v).replace(/\B(?=(\d{3})+(?!\d))/g,".")+" MT";
+const $=id=>document.getElementById(id);
+const MARCAS=[
+ {classe:"balanced",nome:"Balanced Body",sub:"Pilates",icone:'<circle cx="13" cy="13" r="9"/><path d="M5 16c5-7 11-7 16 0"/>'},
+ {classe:"merrithew",nome:"Merrithew",sub:"Mindful Movement",icone:'<path d="M4 20 13 5l9 15M8 20l5-8 5 8"/>'},
+ {classe:"stott",nome:"STOTT",sub:"Pilates",icone:'<path d="M4 7h18M7 7v13M13 7v13M19 7v13"/>'},
+ {classe:"basi",nome:"BASI",sub:"Systems",icone:'<path d="M5 19c7-1 12-6 15-14-8 2-13 7-15 14Z"/>'},
+ {classe:"peak",nome:"Peak",sub:"Pilates",icone:'<path d="M3 20 11 6l5 8 3-4 4 10Z"/>'},
+ {classe:"gratz",nome:"GRATZ",sub:"Pilates",icone:'<circle cx="13" cy="13" r="10"/><path d="M8 13h10M13 8v10"/>'},
+ {classe:"alo",nome:"alo",sub:"Yoga",icone:'<path d="M5 20c3-9 7-14 8-14s5 5 8 14M9 15h8"/>'},
+ {classe:"lulu",nome:"lululemon",sub:"",icone:'<path d="M6 21c-2-8 2-15 7-17 5 2 9 9 7 17-4-3-10-3-14 0Z"/>'}
+];
+const grupoMarcas='<div class="grupo" aria-label="Marcas de pilates">'+MARCAS.map(m=>`<span class="marca ${m.classe}"><svg viewBox="0 0 26 26" aria-hidden="true">${m.icone}</svg><span><b>${m.nome}</b>${m.sub?`<small>${m.sub}</small>`:""}</span></span>`).join("")+"</div>";
+$("faixaTxt").innerHTML=grupoMarcas+grupoMarcas.replace('aria-label="Marcas de pilates"','aria-hidden="true"');
+$("listaAulas").innerHTML=AULAS.map((a,i)=>`
+ <article class="aula rev" onclick="escolher(${i})">
+   <img src="${a.img}" alt="${a.n}" loading="lazy">
+   <div class="info"><div><h3>${a.n}</h3><small>${a.d}</small></div><span class="preco">${fmt(a.p)}</span></div>
+ </article>`).join("");
+const figurasGaleria=GALERIA.map(g=>`<figure class="${g.larga?"larga":""}"><img src="${g.img}" alt="Mulher negra em pilates reformer na aura" loading="lazy"></figure>`).join("");
+$("trilho").innerHTML=figurasGaleria+figurasGaleria.replaceAll('alt="Mulher negra em pilates reformer na aura"','alt="" aria-hidden="true"');
+(function scrollAutomaticoGaleria(){
+  const trilho=$("trilho");
+  let ultimo=performance.now();
+  function passo(agora){
+    const dt=Math.min(agora-ultimo,50);ultimo=agora;
+    const figuras=trilho.children;
+    const periodo=figuras.length>3?figuras[3].offsetLeft-figuras[0].offsetLeft:0;
+    trilho.scrollLeft+=dt*.045;
+    if(periodo>0&&trilho.scrollLeft>=periodo)trilho.scrollLeft-=periodo;
+    requestAnimationFrame(passo);
+  }
+  requestAnimationFrame(passo);
+})();
+$("listaPlanos").innerHTML=PLANOS.map((p,i)=>`
+ <article class="plano rev ${p.destaque?"destaque":""}">
+   <h3>${p.n}</h3>
+   <p class="preco">${fmt(p.p)}<small> /mês</small></p>
+   <p>${p.d}</p>
+   <button class="btn claro" onclick="escolher(${AULAS.length+i})">Reservar plano</button>
+ </article>`).join("");
+$("listaHorarios").innerHTML=HORAS.map(h=>`<div><b>${h[0]}</b><span>${h[1]}</span></div>`).join("");
+const ITENS=[...AULAS.map(a=>({n:a.n+" — aula avulsa",p:a.p})),...PLANOS.map(p=>({n:"Plano "+p.n+" — mensal",p:p.p}))];
+$("rItem").innerHTML=ITENS.map((it,i)=>`<option value="${i}">${it.n} · ${fmt(it.p)}</option>`).join("");
+const dias=["Amanhã","Depois de amanhã","Sábado","Domingo","Segunda-feira"];
+const horas=["06h00","07h00","12h00","17h00","18h00","19h00"];
+$("rHora").innerHTML=dias.flatMap(d=>horas.map(h=>`<option>${d} · ${h}</option>`)).join("");
+let pagamento="M-Pesa";
+function atualizaTotal(){$("rTotal").textContent="Total: "+fmt(ITENS[+$("rItem").value].p)}
+$("rItem").onchange=atualizaTotal; atualizaTotal();
+function escolher(i){$("rItem").value=i;atualizaTotal();document.querySelector("#reservar").scrollIntoView({behavior:"smooth"})}
+function selPay(m){pagamento=m;$("payMpesa").classList.toggle("sel",m==="M-Pesa");$("payEmola").classList.toggle("sel",m==="e-Mola")}
+function confirmar(){
+  const nome=$("rNome").value.trim(), tel=$("rTel").value.replace(/\D/g,"");
+  if(nome.length<2)return $("rErro").textContent="Indique o seu nome.";
+  if(!/^(258)?8[2-7]\d{7}$/.test(tel))return $("rErro").textContent="Confirme o número de telemóvel para o pagamento.";
+  $("rErro").textContent="";
+  const it=ITENS[+$("rItem").value];
+  const ref="AUR-"+Math.random().toString(36).slice(2,7).toUpperCase();
+  const reservas=JSON.parse(localStorage.getItem("aura_reservas")||"[]");
+  reservas.push({ref,item:it.n,preco:it.p,quando:$("rHora").value,nome,tel,pagamento});
+  localStorage.setItem("aura_reservas",JSON.stringify(reservas));
+  $("okTexto").innerHTML=`${nome.split(" ")[0]}, a sua reserva <b>${ref}</b> foi registada:<br><b>${it.n}</b> · ${$("rHora").value}<br>${fmt(it.p)} por ${pagamento} — receberá o pedido de PIN no ${tel}.<br>Confirme o pagamento e chegue 10 minutos antes da aula.`;
+  $("formReserva").style.display="none";$("okReserva").style.display="block";
+}
+function novaReserva(){$("okReserva").style.display="none";$("formReserva").style.display="block"}
+function abreMenu(){$("menu").classList.add("aberto");document.body.style.overflow="hidden"}
+function fechaMenu(){$("menu").classList.remove("aberto");document.body.style.overflow=""}
+addEventListener("scroll",()=>$("topo").classList.toggle("rolou",scrollY>innerHeight*.82),{passive:true});
+let modoConta="entrar";
+function abreConta(){atualizaConta();$("modalConta").classList.add("aberto")}
+function fechaConta(){$("modalConta").classList.remove("aberto")}
+function aba(m){modoConta=m;$("abaEntrar").classList.toggle("sel",m==="entrar");$("abaCriar").classList.toggle("sel",m==="criar");
+  $("campoNome").style.display=m==="criar"?"block":"none";$("contaBtn").textContent=m==="criar"?"Criar conta":"Entrar";$("cErro").textContent=""}
+function submeterConta(){
+  const email=$("cEmail").value.trim(), senha=$("cSenha").value, nome=$("cNome").value.trim();
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return $("cErro").textContent="Indique um e-mail válido.";
+  if(senha.length<6)return $("cErro").textContent="A senha precisa de pelo menos 6 caracteres.";
+  const contas=JSON.parse(localStorage.getItem("aura_contas")||"{}");
+  if(modoConta==="criar"){
+    if(nome.length<2)return $("cErro").textContent="Indique o seu nome.";
+    if(contas[email])return $("cErro").textContent="Já existe uma conta com este e-mail. Inicie sessão.";
+    contas[email]={nome,senha};localStorage.setItem("aura_contas",JSON.stringify(contas));
+  }else{
+    if(!contas[email]||contas[email].senha!==senha)return $("cErro").textContent="E-mail ou senha incorretos.";
+  }
+  localStorage.setItem("aura_sessao",email);atualizaConta();
+}
+function sairConta(){localStorage.removeItem("aura_sessao");atualizaConta()}
+function atualizaConta(){
+  const email=localStorage.getItem("aura_sessao");
+  const contas=JSON.parse(localStorage.getItem("aura_contas")||"{}");
+  const dentro=!!(email&&contas[email]);
+  $("contaForm").style.display=dentro?"none":"block";
+  $("contaDentro").style.display=dentro?"block":"none";
+  if(dentro){
+    const reservas=JSON.parse(localStorage.getItem("aura_reservas")||"[]");
+    $("contaOla").innerHTML=`Bem-vinda, <b>${contas[email].nome.split(" ")[0]}</b><br>${reservas.length?`Tem ${reservas.length} reserva(s) registada(s).`:"Ainda não tem reservas registadas."}`;
+    $("btnConta").innerHTML=`Área da aluna <span>→</span>`;
+    if(!$("rNome").value)$("rNome").value=contas[email].nome;
+  }else $("btnConta").innerHTML=`Área da aluna <span>→</span>`;
+}
+atualizaConta();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("vis");io.unobserve(e.target)}}),{threshold:.08,rootMargin:"0px 0px -4% 0px"});
+document.querySelectorAll(".rev").forEach(el=>io.observe(el));
+function revela(){document.querySelectorAll(".rev:not(.vis)").forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)el.classList.add("vis")})}
+addEventListener("scroll",revela,{passive:true});setTimeout(revela,600);setTimeout(revela,1800);
+</script>
+</body></html>
